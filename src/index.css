@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply font-sans; }
+.card { @apply rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow; }
+.btn  { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 bg-blue-600 text-white hover:bg-blue-500 transition; }
+
+/* Print rules */
+@media print {
+  header, nav, .no-print { display: none !important; }
+  html, body { background: white; }
+  @page { size: A4; margin: 0; }
+  .print-area { margin: 0 !important; padding: 0 !important; }
+}
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+  .section-title { break-after: avoid; }
+}
+
+/* ---------- UTILS ---------- */
+.wrap-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+/* ---- Animated gradient text ---- */
+.text-gradient-anim {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textshift 8s ease infinite;
+}
+@keyframes textshift {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* ---- Neon blobs (bg) ---- */
+.blob {
+  filter: blur(60px);
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* ---- Tilt glare layer ---- */
+.tilt-glare {
+  position: absolute; inset: 0;
+  background: radial-gradient(120px 80px at var(--mx,50%) var(--my,50%), rgba(255,255,255,.35), transparent 60%);
+  mix-blend-mode: screen;
+  border-radius: 24px;
+  transition: opacity .2s ease;
+  opacity: .35;
+}
+/* Ensures consistent colors and removes shadows during capture */
+.pdf-clean * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  box-shadow: none !important;
+  filter: none !important;
+}
